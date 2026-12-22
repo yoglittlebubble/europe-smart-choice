@@ -12,6 +12,7 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       * { box-sizing: border-box; }
+      img { max-width: 100%; }
       :root {
         --bg: #f7f0e1;
         --bg2: #efe4cd;
@@ -85,8 +86,8 @@
       .cd-lab { font-size: 11.5px; letter-spacing: .25em; color: var(--amber-soft); }
       .cd-note { align-self: center; font-size: 13px; color: #cfdde4; max-width: 220px; }
 
-      .filmstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-bottom: 26px; position: relative; z-index: 2; }
-      .film { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+      .filmstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-bottom: 26px; position: relative; z-index: 2; }
+      .film { min-width: 0; position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
       .film img { width: 100%; height: 100%; object-fit: cover; display: block; animation: pan 14s ease-in-out infinite alternate; }
       .film:nth-child(2) img { animation-delay: -4s; }
       .film:nth-child(3) img { animation-delay: -8s; }
@@ -94,7 +95,7 @@
       @keyframes pan { from { transform: scale(1.02) translateX(-1.2%); } to { transform: scale(1.14) translateX(1.2%); } }
       .film figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 10px 7px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #fff8ea; background: linear-gradient(180deg, transparent, rgba(10, 25, 36, .72)); }
       .film figcaption small { display: block; font-weight: 400; letter-spacing: .04em; font-size: 11px; color: #d9e2e6; }
-      @media (max-width: 640px) { .filmstrip { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 640px) { .filmstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
       /* ---------- Ribbon route ---------- */
       .ribbon-band { background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -107,12 +108,12 @@
       @keyframes dashmove { from { background-position: 0 0; } to { background-position: 8px 0; } }
 
       /* ---------- Stats ---------- */
-      .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 26px 0 4px; }
+      .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 26px 0 4px; }
       .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px 10px; text-align: center; box-shadow: var(--shadow); }
       .stat .n { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: clamp(21px, 3.4vw, 29px); color: var(--navy); font-variant-numeric: tabular-nums; }
       .stat .l { font-size: 12px; color: var(--muted); letter-spacing: .08em; margin-top: 2px; }
-      @media (max-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 420px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 760px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 420px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
       /* ---------- Sections ---------- */
       section { padding: 38px 0 8px; }
@@ -165,8 +166,8 @@
       .alt-cost b { color: var(--ink-soft); }
 
       /* ---------- Hotels ---------- */
-      .hotels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 760px) { .hotels { grid-template-columns: 1fr; } }
+      .hotels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+      @media (max-width: 760px) { .hotels { grid-template-columns: minmax(0, 1fr); } }
       .hotel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
       .hotel .h-img { height: 128px; position: relative; overflow: hidden; }
       .hotel .h-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
@@ -190,13 +191,13 @@
 
       /* ---------- Food ---------- */
       .feast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-      @media (max-width: 760px) { .feast { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .feast { grid-template-columns: minmax(0, 1fr); } }
       .feast-item { background: linear-gradient(125deg, var(--navy-deep), var(--navy)); color: #f2e9d5; border-radius: 14px; padding: 13px 16px 11px; box-shadow: var(--shadow); }
       .feast-item .f-date { font-size: 12px; letter-spacing: .18em; color: var(--amber-soft); font-weight: 700; }
       .feast-item .f-name { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px; margin: 2px 0 2px; color: #fff8ea; }
       .feast-item p { margin: 0; font-size: 13px; color: #cfdde4; }
-      .foods { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 760px) { .foods { grid-template-columns: 1fr; } }
+      .foods { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+      @media (max-width: 760px) { .foods { grid-template-columns: minmax(0, 1fr); } }
       .food-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
       .food-card .f-img { height: 148px; overflow: hidden; position: relative; }
       .food-card .f-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
@@ -240,8 +241,8 @@
       .st-free { background: rgba(46, 125, 79, .13); color: var(--ok); }
 
       /* ---------- Deadlines & budget ---------- */
-      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+      .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+      @media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
       .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
       .panel h3 { font-family: "Noto Serif SC", serif; font-size: 18px; margin: 0 0 10px; }
       .dl { display: flex; flex-direction: column; }
@@ -279,7 +280,7 @@
         <p class="route-line">Paris · Suisse · Italia — Winter 2027</p>
         <h1>法国 <span class="amp">·</span> 瑞士 <span class="amp">·</span> 意大利</h1>
         <p class="sub">2027 年 1 月 13 日 — 1 月 29 日 · 17 天 16 晚 · 巴黎进，罗马出</p>
-        <p class="travelers">同行：卢俊晓 &amp; 徐曼云 · 法签入境 · 机票已出票（¥2,568 ＋ ¥2,765 ＝ ¥5,333 / 人）· 酒店已全部订好；Interrail 通票、1.25 火车票、迪士尼联票、卢浮宫、凡尔赛、梵蒂冈门票与 1.19、1.23 两段订座都已买好，剩下学院美术馆 / 乌菲兹、万国宫、斗兽场；1.27 不订 Frecciarossa 订座，卡普里与奥尔维耶托两套方案都用通票坐区域列车、免订座，当天二选一</p>
+        <p class="travelers">同行：卢俊晓 &amp; 徐曼云 · 法签入境 · 机票已出票（¥2,568 ＋ ¥2,765 ＝ ¥5,333 / 人）· 酒店已全部订好；Interrail 通票、1.25 火车票、迪士尼联票、卢浮宫、凡尔赛、梵蒂冈、万国宫门票与 1.19、1.23 两段订座都已买好，剩下学院美术馆 / 乌菲兹、斗兽场；1.27 不订 Frecciarossa 订座，卡普里与奥尔维耶托两套方案都用通票坐区域列车、免订座，当天二选一</p>
         <div class="countdown" aria-label="距离出发倒计时">
           <div class="cd-cell"><div class="cd-num" id="cd-d">--</div><div class="cd-lab">天</div></div>
           <div class="cd-cell"><div class="cd-num" id="cd-h">--</div><div class="cd-lab">时</div></div>
@@ -336,7 +337,7 @@
         <div class="money-row"><span>酒店到店税费（人均折算 · 实际由 Yog 全付）</span><span class="amt">约 ¥430 / 人</span></div>
         <div class="money-row"><span>Interrail 通票 ＋ 订座 ＋ 1.25 补票（1.27 卡普里 / 奥尔维耶托双方案均通票区域列车免订座，约 €268）</span><span class="amt">约 ¥1,930 / 人</span></div>
         <div class="money-row"><span>市内交通（巴黎 Navigo 卡＋周票 €37.40、罗马等）</span><span class="amt">约 ¥420 / 人</span></div>
-        <div class="money-row"><span>景点门票（卢浮宫 €32/人、凡尔赛 €27/人、梵蒂冈 1.26 08:30 €27/人均已买，迪士尼＋塞纳河游船联票 ¥621 已购；巴黎博物馆通票确定不买，全部单买——剩余待买：奥赛＋橘园联票 €20/人、先贤祠 €13/人、学院美术馆 / 乌菲兹、万国宫学生票 CHF 22/人（带学生证）、斗兽场；凯旋门只看外观、免费，不在此列）</span><span class="amt">约 ¥2,100 / 人</span></div>
+        <div class="money-row"><span>景点门票（卢浮宫 €32/人、凡尔赛 €27/人、梵蒂冈 1.26 08:30 €27/人、万国宫 1.19 10:30 大学生票含费 CHF 23.32/人均已买，迪士尼＋塞纳河游船联票 ¥621 已购；巴黎博物馆通票确定不买，全部单买——剩余待买：奥赛＋橘园联票 €20/人、先贤祠 €13/人、学院美术馆 / 乌菲兹、斗兽场；凯旋门只看外观、免费，不在此列）</span><span class="amt">约 ¥2,100 / 人</span></div>
         <div class="money-row"><span>缆车、渡轮与 1.27 备选门票（Gornergrat、First 待定；主方案卡普里水翼船往返约 €50–57/人，备选奥尔维耶托缆车往返 €2.60＋大教堂 €8＋圣帕特里克井 €6；里吉山已取消，省下的预算正好补 1.22 苏黎世晚餐）</span><span class="amt">约 ¥1,700 / 人</span></div>
         <div class="money-row"><span>餐饮（17 天，含火锅、大牛排等放纵位）</span><span class="amt">约 ¥6,000 / 人</span></div>
         <div class="money-row total"><span>合计 / 人（含机票，不含购物）</span><span class="amt">约 ¥23,310</span></div>
@@ -418,23 +419,23 @@
             <ul class="stops two">
               <li><b>顺路看：</b>穆浮塔街的市集和面包房、圣艾蒂安教堂的螺旋楼梯、索邦大学外观、卢森堡宫与美第奇喷泉。</li>
               <li><b>圣日耳曼收尾：</b>圣日耳曼教堂（巴黎最古老的教堂之一）、花神咖啡馆 / 双叟咖啡馆门口坐一坐即可。</li>
-              <li><b>今晚准备：</b>行李收好、通票和订座票存手机、确认明早打车；<b>护照、学生证和万国宫数字通行证放随身小包，别锁进托运大箱</b>——明早到日内瓦要先寄存大箱再赶导览；打包早餐已跟前台说好就不用惦记。</li>
+              <li><b>今晚准备：</b>行李收好、通票和订座票存手机、确认明早打车；<b>护照、学生证和万国宫 QR 徽章放随身小包，别锁进托运大箱</b>——明早到日内瓦要先寄存大箱再赶导览；打包早餐已跟前台说好就不用惦记。</li>
             </ul>
             <div class="day-meta"><span class="m">门票 <b>待买 · 先贤祠 €13/人（现场买，穹顶关闭）· 蒙帕纳斯公墓免费</b></span><span class="m">交通 <b>全程步行 · €0</b></span><span class="m">住 <b>ibis Styles Paris Meteor</b></span></div>
           </div></article>
 
           <article class="day rv" data-c="ch"><span class="dot"></span><div class="day-card">
             <div class="day-top"><span class="day-date">1.19 周二</span><span class="day-city">巴黎 → 日内瓦万国宫 → 西庸城堡 → 采尔马特</span><span class="day-tag tag-ch">瑞士</span></div>
-            <p class="day-body">约 <b>05:10 从酒店打车</b>去里昂车站（地铁首班车太晚，酒店早餐 06:30 才开，靠打包早餐），<b>TGV Lyria 9761 次 06:16 发车，09:36 抵日内瓦 Cornavin 站</b>——订座已付。<b>这天带托运大箱，动线写死：下车后先在 Cornavin 站内寄存大箱，再直接打车去万国宫 Pregny Gate，不坐公交。</b>原因是万国宫只许 55×40×20 cm 以内的行李进场，托运大箱带不进去；而 10:30 导览要求 <b>10:00 到 Pregny Gate 过安检</b>，从 09:36 到站算只有约 24 分钟，寄存完再等公交太悬，打车才稳。上午参加<b>万国宫导览</b>（约 10:30 场次，<b>护照＋学生证随身带</b>，订完票每人还要在 Indico.UN 注册数字通行证；1 月场次 12 月 20 日开放预订、卖得快，<b>学生票 CHF 22/人</b>）。导览结束后<b>打车回 Cornavin 取回大箱</b>，再坐火车往蒙特勒；午餐吃日内瓦湖鲈鱼柳（视时间在日内瓦或蒙特勒解决，别为午餐误了城堡），下午参观<b>西庸城堡</b>（冬天 10:00–17:00，<b>16:00 截止入场</b>）；傍晚从蒙特勒坐火车经菲斯普进采尔马特，<b>20:00 前抵达</b>，赶在酒店 21:00 入住截止前。</p>
+            <p class="day-body">约 <b>05:10 从酒店打车</b>去里昂车站（地铁首班车太晚，酒店早餐 06:30 才开，靠打包早餐），<b>TGV Lyria 9761 次 06:16 发车，09:36 抵日内瓦 Cornavin 站</b>——订座已付。<b>这天带托运大箱，动线写死：下车后先在 Cornavin 站内寄存大箱，再直接打车去万国宫 Pregny Gate，不坐公交。</b>原因是万国宫只许 55×40×20 cm 以内的行李进场，托运大箱带不进去；而 10:30 导览要求 <b>10:00 到 Pregny Gate 过安检</b>，从 09:36 到站算只有约 24 分钟，寄存完再等公交太悬，打车才稳。上午参加<b>万国宫个人导览</b>（<b>10:30–11:30 英文场已订</b>，Booking #397861620，2 张大学生票含费 CHF 46.64 已付；出发前两人在 Indico.UN 注册拿 QR 徽章存手机，<b>1.19 带徽章＋护照＋学生证，10:00 到 Pregny Gate</b>）。导览结束后<b>打车回 Cornavin 取回大箱</b>，再坐火车往蒙特勒；午餐吃日内瓦湖鲈鱼柳（视时间在日内瓦或蒙特勒解决，别为午餐误了城堡），下午参观<b>西庸城堡</b>（冬天 10:00–17:00，<b>16:00 截止入场</b>）；傍晚从蒙特勒坐火车经菲斯普进采尔马特，<b>20:00 前抵达</b>，赶在酒店 21:00 入住截止前。</p>
             <ul class="stops two">
-              <li><b>寄存＋打车（别走错顺序）：</b>09:36 到 Cornavin → 站内寄存托运大箱（护照、学生证、数字通行证先拿出来放随身小包）→ 出站打车直达 Pregny Gate，目标 10:00 过安检；导览后打车回 Cornavin 取箱再上火车。这段衔接只有约 24 分钟，<b>下车别在站内逗留、别改坐公交</b>。</li>
+              <li><b>寄存＋打车（别走错顺序）：</b>09:36 到 Cornavin → 站内寄存托运大箱（QR 徽章、护照、学生证先拿出来放随身小包）→ 出站打车直达 Pregny Gate，目标 10:00 过安检；导览后打车回 Cornavin 取箱再上火车。这段衔接只有约 24 分钟，<b>下车别在站内逗留、别改坐公交</b>。</li>
               <li><b>万国宫一带：</b>门前的断椅 Broken Chair、万国旗阵；时间紧就别再加别的点，湖边喷泉 Jet d'Eau 只能远远看一眼。</li>
               <li><b>日内瓦 → 蒙特勒车窗：</b>这段沿日内瓦湖北岸跑，拉沃 Lavaux 葡萄园梯田是世界遗产，坐靠湖一侧看。</li>
               <li><b>西庸城堡看点：</b>湖上城堡本体、地牢（拜伦刻字）、庭院和礼拜堂；城堡就在湖边，出来沿湖走几步就是车站方向。</li>
               <li><b>蒙特勒顺路：</b>湖滨步道和皇后乐队 Freddie Mercury 雕像，离车站不远，时间够再去。</li>
               <li><b>进采尔马特：</b>菲斯普换乘窄轨上山，村子禁燃油车；到站后步行去酒店，天气好抬头就能看到马特洪峰。</li>
             </ul>
-            <div class="day-meta"><span class="m">交通 <b>Lyria 9761 · 06:16–09:36 · 订座已付（订单 R20261329201，USD 69.44 两人）</b></span><span class="m">行李 <b>托运大箱 · Cornavin 寄存 → 打车去 Pregny Gate（10:00 安检）→ 导览后打车回站取箱</b></span><span class="m">门票 <b>待订 · 万国宫学生票 CHF 22/人（带学生证）· 12.20 开售 · 订后 Indico.UN 注册通行证</b></span><span class="m">住 <b>Hotel Alphubel · 入住至 21:00</b></span></div>
+            <div class="day-meta"><span class="m">交通 <b>Lyria 9761 · 06:16–09:36 · 订座已付（订单 R20261329201，USD 69.44 两人）</b></span><span class="m">行李 <b>托运大箱 · Cornavin 寄存 → 打车去 Pregny Gate（10:00 安检）→ 导览后打车回站取箱</b></span><span class="m">门票 <b>已订 · 万国宫 10:30–11:30 英文场 · Booking #397861620 · 2 张大学生票 CHF 46.64 已付 · 出发前 Indico.UN 注册 QR 徽章存手机</b></span><span class="m">住 <b>Hotel Alphubel · 入住至 21:00</b></span></div>
           </div></article>
 
           <article class="day rv" data-c="ch"><span class="dot"></span><div class="day-card">
@@ -769,7 +770,7 @@
 
           <div class="leg rv"><span class="leg-date">1.28 夜</span><span class="leg-route">罗马 → 菲乌米奇诺机场</span><span class="st st-free">现场搞定</span><span class="leg-detail"><span class="train">Leonardo Express / FL1</span> · 末班车 23 点多，别拖太晚；到 T3 夜宿等 1.29 早班机。</span></div>
 
-          <div class="leg rv"><span class="leg-date">门票</span><span class="leg-route">迪士尼 · 卢浮宫 · 凡尔赛 · 斗兽场 · 梵蒂冈 · 万国宫 · 学院美术馆</span><span class="st st-todo">分批订</span><span class="leg-detail">迪士尼 1.14（1 日 2 园）：<b>Klook 联票已购，¥621/人</b>——迪士尼票日期锁定 1.14，另含塞纳河游船灵活日期票（1.13 晚用）；两人各一份凭证（Yog 的迪士尼凭证订单 QQZ487087、游船凭证订单 BAX745008，徐曼云另单），不可退。卢浮宫 1.15 18:00 夜场：<b>已买</b>，非欧洲经济区全价票 €32/人 × 2，共 €64，订单 C263450009045，实名电子票。凡尔赛 1.17 09:00 宫殿入场（Entrée A · Pavillon Dufour）：<b>已买</b>，Passport 全价票 €27/人 × 2，共 €54，订单 203962157。巴黎博物馆通票<b>确定不买</b>，巴黎景点全部单买；剩余待买：1.16 奥赛＋橘园联票 €20/人（橘园售票处）、1.18 先贤祠 €13/人（现场买）。梵蒂冈博物馆 1.26 08:30：<b>已买</b>，€27/人 × 2，共 €54。学院美术馆 1.24 08:15（€27/人）＋乌菲兹 1.24 16:00 下午票（€20/人）：推荐组合，<b>待订</b>。万国宫导览 1.19 约 10:30 场次学生票 CHF 22/人（带学生证，10:00 到 Pregny Gate 过安检；托运大箱先寄存在 Cornavin 再打车过去）：<span class="train">12 月 20 日开售</span>，只收信用卡，订完每人在 Indico.UN 注册数字通行证。斗兽场 1.28：<span class="train">12 月 29 日开抢</span>，票种待定（€18 / €24 / €32）。<b>拉雪兹神父公墓（1.16 下午）与蒙帕纳斯公墓（1.18）均免费、无需预约</b>，不计入预算。</span></div>
+          <div class="leg rv"><span class="leg-date">门票</span><span class="leg-route">迪士尼 · 卢浮宫 · 凡尔赛 · 斗兽场 · 梵蒂冈 · 万国宫 · 学院美术馆</span><span class="st st-todo">分批订</span><span class="leg-detail">迪士尼 1.14（1 日 2 园）：<b>Klook 联票已购，¥621/人</b>——迪士尼票日期锁定 1.14，另含塞纳河游船灵活日期票（1.13 晚用）；两人各一份凭证（Yog 的迪士尼凭证订单 QQZ487087、游船凭证订单 BAX745008，徐曼云另单），不可退。卢浮宫 1.15 18:00 夜场：<b>已买</b>，非欧洲经济区全价票 €32/人 × 2，共 €64，订单 C263450009045，实名电子票。凡尔赛 1.17 09:00 宫殿入场（Entrée A · Pavillon Dufour）：<b>已买</b>，Passport 全价票 €27/人 × 2，共 €54，订单 203962157。巴黎博物馆通票<b>确定不买</b>，巴黎景点全部单买；剩余待买：1.16 奥赛＋橘园联票 €20/人（橘园售票处）、1.18 先贤祠 €13/人（现场买）。梵蒂冈博物馆 1.26 08:30：<b>已买</b>，€27/人 × 2，共 €54。学院美术馆 1.24 08:15（€27/人）＋乌菲兹 1.24 16:00 下午票（€20/人）：推荐组合，<b>待订</b>。万国宫个人导览 1.19 10:30–11:30 英文场：<b>已订</b>，2 张大学生票含费 CHF 46.64 已付，Booking #397861620；出发前两人在 <a href="https://indico.un.org/event/1000169/registrations" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">Indico.UN</a> 注册拿 QR 徽章存手机，1.19 带徽章＋护照＋学生证、10:00 到 Pregny Gate 过安检（托运大箱先寄存在 Cornavin 再打车过去）。斗兽场 1.28：<span class="train">12 月 29 日开抢</span>，票种待定（€18 / €24 / €32）。<b>拉雪兹神父公墓（1.16 下午）与蒙帕纳斯公墓（1.18）均免费、无需预约</b>，不计入预算。</span></div>
         </div>
       </section>
 
@@ -785,10 +786,11 @@
               <div class="dl-row"><span class="dl-date">已完成</span><span class="what"><b>凡尔赛 1.17 09:00 Passport 已买</b><span>€27/人 × 2，共 €54 · 订单 203962157 · 宫殿 A 入口（Pavillon Dufour）</span></span></div>
               <div class="dl-row"><span class="dl-date">已完成</span><span class="what"><b>梵蒂冈 1.26 08:30 门票已买</b><span>€27/人 × 2，共 €54 · 实名票</span></span></div>
               <div class="dl-row"><span class="dl-date">已完成</span><span class="what"><b>1.19 Lyria ＋ 1.23 苏黎世→佛罗伦萨订座已付</b><span>订单 R20261329201（USD 69.44）/ R20261329249（€68）· 确认邮件已转发徐曼云</span></span></div>
+              <div class="dl-row"><span class="dl-date">已完成</span><span class="what"><b>万国宫 1.19 10:30–11:30 英文场已订</b><span>2 张大学生票含费 CHF 46.64 已付 · Booking #397861620</span></span></div>
               <div class="dl-row"><span class="dl-date">现在</span><span class="what"><b>订学院美术馆 ＋ 乌菲兹 1.24</b><span>推荐学院 08:15（€27/人）＋乌菲兹 16:00 下午票（€20/人）· 付款前先在银行 App 解锁无卡支付</span></span></div>
-              <div class="dl-row"><span class="dl-date">12.20</span><span class="what"><b>抢万国宫 1.19 约 10:30 导览</b><span>学生票 CHF 22/人（带学生证）· 1 月场次这天开放，卖得快 · 只收信用卡，订后 Indico.UN 注册通行证</span></span></div>
               <div class="dl-row"><span class="dl-date">12.29</span><span class="what"><b>抢斗兽场 1.28 门票</b><span>官网开售日，热门时段去得快</span></span></div>
               <div class="dl-row"><span class="dl-date">1.10</span><span class="what"><b>巴黎酒店免费取消截止</b><span>17:00 北京时间 · 行程若有大改在此之前决定</span></span></div>
+              <div class="dl-row"><span class="dl-date">出发前</span><span class="what"><b>万国宫 Indico.UN 注册拿 QR 徽章</b><span>两人各注册一次、徽章存手机：<a href="https://indico.un.org/event/1000169/registrations" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">indico.un.org/event/1000169/registrations</a> · 1.19 带徽章＋护照＋学生证，10:00 到 Pregny Gate</span></span></div>
               <div class="dl-row"><span class="dl-date">出发前</span><span class="what"><b>龙疆 Emma's 线上入住登记 ＋ 凡尔赛票下载</b><span>自助入住提前登记；凡尔赛确认邮件无 PDF，从链接 / 账号下载票存手机</span></span></div>
               <div class="dl-row"><span class="dl-date">出发前</span><span class="what"><b>确认境外支付卡可用</b><span>取消银行卡每日锁定，否则到欧洲刷不了；带一寸照片办 Navigo 卡</span></span></div>
               <div class="dl-row"><span class="dl-date">1.13</span><span class="what"><b>入住提醒打包早餐 ＋ 抢圣母院免费预约</b><span>前台确认 1.19 打包早餐；圣母院 1.15 时段只提前约 2 天开放</span></span></div>
@@ -815,9 +817,10 @@
             <div class="money-row"><span>卢浮宫 1.15 18:00 夜场（已买 · 订单 C263450009045）</span><span class="amt">€32 / 人 · 共 €64 已付</span></div>
             <div class="money-row"><span>凡尔赛 1.17 09:00 Passport（已买 · 订单 203962157）</span><span class="amt">€27 / 人 · 共 €54 已付</span></div>
             <div class="money-row"><span>梵蒂冈博物馆 1.26 08:30（已买）</span><span class="amt">€27 / 人 · 共 €54 已付</span></div>
+            <div class="money-row"><span>万国宫 1.19 10:30–11:30 英文场（已订 · Booking #397861620）</span><span class="amt">CHF 23.32 / 人 · 共 CHF 46.64 已付</span></div>
             <div class="money-row"><span>订座已付（1.19 Lyria USD 69.44 ＋ 1.23 苏黎世→佛罗伦萨 €68，均为两人）</span><span class="amt">已付</span></div>
             <div class="money-row"><span>巴黎剩余待买（奥赛＋橘园联票 €20 ＋ 先贤祠 €13 · 通票不买、单买）</span><span class="amt">€33 / 人 待付</span></div>
-            <div class="money-row"><span>待订（学院 €27 ＋ 乌菲兹 €20 ＋ 万国宫 CHF 22 ＋ 斗兽场 €18–32，均为每人）</span><span class="amt">待付</span></div>
+            <div class="money-row"><span>待订（学院 €27 ＋ 乌菲兹 €20 ＋ 斗兽场 €18–32，均为每人）</span><span class="amt">待付</span></div>
             <p class="money-note">酒店为两人合住一间房的总价；机票 ¥2,568 ＋ ¥2,765 ＝ ¥5,333 为单人价，已计入上方「每人总账 · 含机票」（约 ¥23,310 / 人，两人约 ¥46,620，不含购物）。到店付含巴黎城市税 €66.36、采尔马特约 ¥68、佛罗伦萨 ¥115.6、罗马约 ¥260，另罗马入住有 €50 信用卡预授权（退房后 2–4 周退回，不算消费）。</p>
           </div>
         </div>
@@ -826,7 +829,7 @@
       <footer>
         <div class="cols">
           <span>数据来源：酒店确认单（同程 / 飞猪 / 携程 / 去哪儿）与 Gmail 订单邮件</span>
-          <span>看板更新：2026 年 12 月 21 日（1.27 双方案均通票区域列车免订座，当天二选一）</span>
+          <span>看板更新：2026 年 12 月 22 日（万国宫 1.19 10:30 英文场已订，出发前 Indico.UN 注册 QR 徽章）</span>
           <span>行程版本：最终版（法国 6 · 瑞士 4 · 意大利 6 · 里吉山不上 · 1.27 卡普里 / 奥尔维耶托双方案）</span>
         </div>
       </footer>
